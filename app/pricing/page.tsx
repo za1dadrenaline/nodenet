@@ -1,4 +1,4 @@
-import Navbar from "@/components/navbar";
+
 import ComparisonTable from "@/components/ComparisonTable";
 
 
@@ -141,7 +141,7 @@ export default function Pricing() {
           </div>
         ))}
       </div>
-       <Navbar />
+       
       <ComparisonTable />
     </section>
   );

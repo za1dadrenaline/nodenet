@@ -1,15 +1,9 @@
-"use client";
+"usestate";
 
 import { useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
 import emailjs from "@emailjs/browser";
 
-
-export const metadata = {
-  title: "Get a Free Quote | NodeNet",
-  description:
-    "Tell us about your project. We reply within 24 hours — usually much faster over WhatsApp.",
-};
 
 export default function Contact() {
   const [formData, setFormData] = useState({
