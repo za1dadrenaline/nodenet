@@ -1,13 +1,19 @@
 
 "use client";
-import { useState } from "react";
 
 import Link from "next/link";
 
+import { useState, useEffect } from "react";
 
 export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 10);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
   const links = [
     { label: "About", href: "#about" },
     { label: "Service", href: "/services" },
@@ -15,9 +21,12 @@ export default function Navbar() {
     { label: "Pricing", href: "/pricing" },
     { label: "Contact", href: "/contact" },
   ];
-
   return (
-    <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-md px-6 md:px-10 py-5">
+    <nav className={`sticky top-0 z-50 px-6 md:px-10 py-5 transition-all duration-300 ${
+        scrolled
+          ? "bg-background/80 backdrop-blur-md shadow-lg shadow-black/20"
+          : "bg-transparent"
+      }`}>
       <div className="flex items-center justify-between">
         <span className="font-heading font-bold text-lg">NodeNet</span>
 
