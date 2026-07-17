@@ -1,5 +1,8 @@
-
 import ComparisonTable from "@/components/ComparisonTable";
+import Footer from "@/components/footer";
+import Cont from "@/components/cont";
+
+import Link from "next/link";
 
 
 export const metadata = {
@@ -110,7 +113,7 @@ export default function Pricing() {
             >
               {tier.delivery}
             </div>
-
+          <Link href="/contact">
             <button
               className={`w-full py-2.5 rounded-pill text-sm font-semibold mb-6 transition-colors ${
                 tier.popular
@@ -120,7 +123,7 @@ export default function Pricing() {
             >
               Get Started Now
             </button>
-
+          </Link>
             <ul className="flex flex-col gap-2">
               {tier.features.map((f, j) => (
                 <li
@@ -141,8 +144,10 @@ export default function Pricing() {
           </div>
         ))}
       </div>
-       
+
       <ComparisonTable />
+      <Cont />
+      <Footer />
     </section>
   );
 }

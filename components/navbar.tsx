@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-
+import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 
 export default function Navbar() {
@@ -55,10 +55,17 @@ export default function Navbar() {
           {menuOpen ? "✕" : "☰"}
         </button>
       </div>
-
+      
       {/* Mobile dropdown menu */}
+      <AnimatePresence>
       {menuOpen && (
-        <div className="md:hidden flex flex-col gap-5 mt-6 pb-4 text-lg">
+        <motion.div 
+              initial={{ height: 0, opacity: 0 }}
+      animate={{ height: "auto", opacity: 1 }}
+      exit={{ height: 0, opacity: 0 }}
+      transition={{ duration: 0.3, ease: "easeInOut" }}
+      className="md:hidden overflow-hidden">
+       <div className=" flex flex-col gap-5 mt-6 pb-4 text-lg">
           {links.map((l) => (
             <a
               key={l.label}
@@ -77,7 +84,9 @@ export default function Navbar() {
     </button>
         
         </div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </nav>
   );
 }

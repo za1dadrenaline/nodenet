@@ -43,10 +43,11 @@ export default function HowWeDeliver() {
 
   return (
     <section id="process" className="px-6 py-20 scroll-mt-24">
-      <span className="inline-flex items-center gap-2 font-mono text-xs tracking-wide border border-border rounded-pill px-4 py-2 mb-6">
+      <div className="flex justify-center mb-10">
+      <span className="inline-flex items-center gap-2 font-mono text-xs tracking-wide bg-surface/80 border border-border rounded-pill px-4 py-2">
         <span className="text-accent">●</span> HOW WE DELIVER
       </span>
-
+      </div>
       <div className="grid md:grid-cols-2 gap-10 mt-8 items-start max-w-5xl mx-auto">
         {/* Left: steps */}
         <div className="relative flex flex-col gap-8">

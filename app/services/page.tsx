@@ -1,3 +1,9 @@
+
+
+import Footer from "@/components/footer";
+
+
+
 export const metadata = {
   title: "Web Design & Development Services | NodeNet",
   description:
@@ -73,6 +79,7 @@ export default function Services() {
         </p>
       </div>
 
+
       <div className="flex flex-col gap-5 max-w-2xl mx-auto md:mx-0">
         {services.map((s) => (
           <div
@@ -104,6 +111,7 @@ export default function Services() {
           </div>
         ))}
       </div>
+      <Footer />
     </section>
   );
 }

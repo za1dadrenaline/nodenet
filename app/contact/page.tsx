@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
 import emailjs from "@emailjs/browser";
-
+import Footer from "@/components/footer";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -200,6 +200,7 @@ export default function Contact() {
           </form>
         )}
       </div>
+      <Footer />
     </section>
   );
 }

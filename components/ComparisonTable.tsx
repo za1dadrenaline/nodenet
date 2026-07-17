@@ -22,10 +22,10 @@ export default function ComparisonTable() {
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-border">
-              <th className="text-left px-6 py-4 text-text-muted font-medium">Features</th>
-              <th className="text-left px-4 py-4 font-heading font-bold">Starter</th>
-              <th className="text-left px-4 py-4 font-heading font-bold text-accent">Growth</th>
-              <th className="text-left px-4 py-4 font-heading font-bold">Scale</th>
+              <th className="text-center px-6 py-4 text-text-muted font-medium">Features</th>
+              <th className="text-center px-4 py-4 font-heading font-bold">Starter</th>
+              <th className="text-center px-4 py-4 font-heading font-bold text-accent">Growth</th>
+              <th className="text-center px-4 py-4 font-heading font-bold">Scale</th>
             </tr>
           </thead>
           <tbody>
