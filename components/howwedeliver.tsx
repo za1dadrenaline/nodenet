@@ -92,7 +92,8 @@ export default function HowWeDeliver() {
         </div>
 
         {/* Right: stacked images, crossfade on active step */}
-        <div className="relative w-full aspect-[3/2] rounded-card overflow-hidden border border-border">
+      
+      <div className="hidden md:block relative w-full aspect-[3/2] rounded-card overflow-hidden border border-border">
           {steps.map((step) => (
             <img
               key={step.id}

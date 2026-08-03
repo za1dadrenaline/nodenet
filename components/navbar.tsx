@@ -15,14 +15,14 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
   const links = [
-    { label: "About", href: "#about" },
+    { label: "About", href: "/Aboutpage" },
     { label: "Service", href: "/services" },
     { label: "Project", href: "#projects" },
     { label: "Pricing", href: "/pricing" },
     { label: "Contact", href: "/contact" },
   ];
   return (
-    <nav className={`sticky top-0 z-50 px-6 md:px-10 py-5 transition-all duration-300 ${
+    <nav className={`fixed top-0 inset-x-0 z-50 px-6 md:px-10 py-5 transition-all duration-300 ${
         scrolled
           ? "bg-background/80 backdrop-blur-md shadow-lg shadow-black/20"
           : "bg-transparent"
