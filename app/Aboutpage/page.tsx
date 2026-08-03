@@ -7,8 +7,8 @@ import Footer from "@/components/footer";
 // ── Fill these in with real info before shipping ──
 const FOUNDER_NAME = "ZAID KHAN";
 const FOUNDER_BIO =
-  "[One or two sentences — what you actually build, what stack you use, what kind of client you work best with.]";
-const TURNAROUND_CLAIM = "[e.g. 'live in 2–3 weeks' — only if it's true]";
+  "I'm a full-stack developer and the founder of NodeNet. I build fast, conversion-focused websites that help local businesses grow.";
+const TURNAROUND_CLAIM = " Most sites are done in 7-9 days.";
 // ────────────────────────────────────────────────
 
 export default function About() {

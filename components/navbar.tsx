@@ -76,13 +76,15 @@ export default function Navbar() {
               {l.label}
             </a>
           ))}
+     <Link href="/contact" 
+     >
                 <button
       onClick={() => setMenuOpen(false)}
       className="bg-white text-black font-semibold text-sm px-5 py-2.5 rounded-pill w-fit mt-2"
     >
       Get Quote
     </button>
-        
+     </Link>   
         </div>
         </motion.div>
       )}
