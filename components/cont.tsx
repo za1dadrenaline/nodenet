@@ -1,6 +1,6 @@
 
 // components/Hero.tsx
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
 
 export default function Hero() {
   return (
@@ -29,12 +29,16 @@ export default function Hero() {
 
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           
-           <a  href="/contact"
-            className="inline-flex items-center gap-2 rounded-full bg-[#84CC16] px-6 py-3 text-sm font-semibold text-[#0D1117] transition hover:bg-[#9AE626]"
-          >
-            Get a Free Quote
-            <ArrowRight className="h-4 w-4" />
-          </a>
+<a
+  href="/contact"
+  className="group inline-flex items-center gap-6 rounded-full bg-[#84CC16] py-2 pl-7 pr-2 text-lg font-medium text-white transition-all duration-300"
+>
+  <span>Start a project</span>
+
+  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#111114] transition-transform duration-500 ease-out group-hover:rotate-45">
+    <ArrowUpRight size={24} strokeWidth={2} />
+  </span>
+</a>
           <a
             href="https://wa.me/919343952413?text=Hi%2C%20I%27m%20interested%20in%20a%20website%20for%20my%20business"
             target="_blank"

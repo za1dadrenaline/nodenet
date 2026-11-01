@@ -1,8 +1,9 @@
-"use client";
 
+"use client";
+ 
 import { useState } from "react";
 import { IconSearch, IconPalette, IconCode, IconRocket } from "@tabler/icons-react";
-
+ 
 const steps = [
   {
     id: 1,
@@ -37,74 +38,87 @@ const steps = [
     image: "/images/step-4.png",
   },
 ];
-
+ 
 export default function HowWeDeliver() {
-  const [activeStep, setActiveStep] = useState(1);
-
+  const [activeStep, setActiveStep] = useState<number | null>(null);
+ 
   return (
     <section id="process" className="px-6 py-20 scroll-mt-24">
       <div className="flex justify-center mb-10">
-      <span className="inline-flex items-center gap-2 font-mono text-xs tracking-wide bg-surface/80 border border-border rounded-pill px-4 py-2">
-        <span className="text-accent">●</span> HOW WE DELIVER
-      </span>
+        <span className="inline-flex items-center gap-2 font-mono text-xs tracking-wide bg-surface/80 border border-border rounded-pill px-4 py-2">
+          <span className="text-accent">●</span> HOW WE DELIVER
+        </span>
       </div>
-      <div className="grid md:grid-cols-2 gap-10 mt-8 items-start max-w-5xl mx-auto">
-        {/* Left: steps */}
-        <div className="relative flex flex-col gap-8">
-          <div className="absolute left-5 top-2 bottom-2 w-px bg-border" />
-
-          {steps.map((step) => {
-            const Icon = step.icon;
-            const isActive = activeStep === step.id;
-            return (
-              <div
-                key={step.id}
-                onMouseEnter={() => setActiveStep(step.id)}
-                className="relative flex gap-4 cursor-pointer z-10"
+ 
+      <div
+        className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-6xl mx-auto"
+        onMouseLeave={() => setActiveStep(null)}
+      >
+        {steps.map((step) => {
+          const Icon = step.icon;
+          const isActive = activeStep === step.id;
+          const isDimmed = activeStep !== null && !isActive;
+ 
+          return (
+            <div
+              key={step.id}
+              tabIndex={0}
+              onMouseEnter={() => setActiveStep(step.id)}
+              onFocus={() => setActiveStep(step.id)}
+              onClick={() => setActiveStep(step.id)} // touch devices
+              className={`relative h-[440px] overflow-hidden rounded-card border cursor-pointer outline-none
+                transition-all duration-500 ease-out
+                ${
+                  isActive
+                    ? "bg-accent border-accent text-black"
+                    : "bg-surface border-border text-white"
+                }
+                ${isDimmed ? "opacity-60" : "opacity-100"}`}
+            >
+              {/* big faded number in the background */}
+              <span
+                className={`pointer-events-none absolute -top-2 right-4 font-heading font-bold text-8xl leading-none select-none transition-colors duration-500 ${
+                  isActive ? "text-black/10" : "text-white/[0.04]"
+                }`}
               >
-                <div
-                  className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 transition-colors duration-300 ${
-                    isActive
-                      ? "bg-accent text-black"
-                      : "bg-surface border border-border text-text-muted"
+                0{step.id}
+              </span>
+ 
+              {/* text */}
+              <div className="relative z-10 p-6">
+                <Icon
+                  size={20}
+                  className={`transition-colors duration-500 ${
+                    isActive ? "text-black" : "text-text-muted"
+                  }`}
+                />
+                <h4 className="font-heading font-bold text-xl mt-5 mb-2">
+                  {step.title}
+                </h4>
+                <p
+                  className={`text-sm leading-relaxed transition-colors duration-500 ${
+                    isActive ? "text-black/75" : "text-text-muted"
                   }`}
                 >
-                  <Icon size={18} />
-                </div>
-                <div>
-                  <span className="font-mono text-xs text-text-muted">
-                    STEP 0{step.id}
-                  </span>
-                  <h4
-                    className={`font-heading font-bold text-lg mt-1 mb-1 transition-colors duration-300 ${
-                      isActive ? "text-white" : "text-text-secondary"
-                    }`}
-                  >
-                    {step.title}
-                  </h4>
-                  <p className="text-text-muted text-sm leading-relaxed max-w-xs">
-                    {step.description}
-                  </p>
-                </div>
+                  {step.description}
+                </p>
               </div>
-            );
-          })}
-        </div>
-
-        {/* Right: stacked images, crossfade on active step */}
-      
-      <div className="hidden md:block relative w-full aspect-[3/2] rounded-card overflow-hidden border border-border">
-          {steps.map((step) => (
-            <img
-              key={step.id}
-              src={step.image}
-              alt={step.title}
-              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
-                activeStep === step.id ? "opacity-100" : "opacity-0"
-              }`}
-            />
-          ))}
-        </div>
+ 
+              {/* preview: cropped by the card bottom, slides up on hover */}
+              <div
+                className={`absolute inset-x-4 bottom-0 transition-transform duration-500 ease-out ${
+                  isActive ? "translate-y-3" : "translate-y-[38%]"
+                }`}
+              >
+                <img
+                  src={step.image}
+                  alt={step.title}
+                  className="w-full aspect-[3/2] object-cover rounded-t-xl border border-b-0 border-border shadow-2xl"
+                />
+              </div>
+            </div>
+          );
+        })}
       </div>
     </section>
   );

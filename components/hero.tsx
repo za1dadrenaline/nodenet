@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
-const VERTICALS = ["clinics", "gyms", "restaurants", "auto shops", "solar companies"];
+const VERTICALS = ["visitors", "website traffic", "clicks", "leads"];
 
 function useCanPlayVideo() {
   const [canPlay, setCanPlay] = useState(false);
@@ -84,8 +84,8 @@ useEffect(() => {
               "linear-gradient(180deg, rgba(13,17,23,0.55) 0%, rgba(13,17,23,0.85) 60%, #0D1117 100%)",
           }}
         />
-      </div>
 
+      </div>
       {/* Foreground content */}
       <div className="relative z-10 mx-auto max-w-3xl text-center">
         <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-lime-400/20 bg-lime-400/5 px-3 py-1 font-mono text-xs uppercase tracking-widest text-lime-400/80">
@@ -93,29 +93,31 @@ useEffect(() => {
           NodeNet Studio — India
         </div>
 
-        <h1
-          className="text-4xl leading-[1.1] text-[#F3F4F0] sm:text-5xl md:text-6xl"
-          style={{ fontFamily: "Fraunces, serif" }}
-        >
-          Websites that turn
-          <br />
-          <span className="relative inline-block h-[1.1em] overflow-hidden align-bottom">
-            <AnimatePresence mode="wait">
-              <motion.span
-                key={VERTICALS[index]}
-                initial={{ y: "100%", opacity: 0 }}
-                animate={{ y: "0%", opacity: 1 }}
-                exit={{ y: "-100%", opacity: 0 }}
-                transition={{ duration: 0.45, ease: "easeInOut" }}
-                className="inline-block italic text-lime-400"
-              >
-                {VERTICALS[index]}
-              </motion.span>
-            </AnimatePresence>
-          </span>
-          <br />
-          into customers.
-        </h1>
+      <h1
+  className="text-4xl leading-[1.2] text-[#F3F4F0] sm:text-5xl md:text-6xl"
+  style={{ fontFamily: "Fraunces, serif" }}
+>
+  Websites that turn
+  <br />
+
+  <span className="relative inline-flex border border-white/50 px-3 py-1 my-2 align-middle">
+    <AnimatePresence mode="wait">
+      <motion.span
+        key={VERTICALS[index]}
+        initial={{ y: "100%", opacity: 0 }}
+        animate={{ y: "0%", opacity: 1 }}
+        exit={{ y: "-100%", opacity: 0 }}
+        transition={{ duration: 0.45, ease: "easeInOut" }}
+        className="inline-block italic text-lime-400"
+      >
+        {VERTICALS[index]}
+      </motion.span>
+    </AnimatePresence>
+  </span>
+
+  <br />
+  into customers.
+</h1>
 
         <p className="mx-auto mt-6 max-w-md text-base leading-relaxed text-slate-400">
           We design and build fast, conversion-focused sites for local businesses,
@@ -123,13 +125,17 @@ useEffect(() => {
         </p>
 
         <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-          <a
-            href="/contact"
-            className="inline-flex items-center gap-2 rounded-lg bg-lime-400 px-6 py-3 font-medium text-[#0D1117] transition hover:bg-lime-300"
-          >
-            Get a Quote
-            <ArrowUpRight size={16} />
-          </a>
+<a
+  href="/contact"
+  className="group inline-flex items-center gap-6 rounded-full bg-[#84CC16] py-2 pl-7 pr-2 text-lg font-medium text-white transition-all duration-300"
+>
+  <span>Start a project</span>
+
+  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#111114] transition-transform duration-500 ease-out group-hover:rotate-45">
+    <ArrowUpRight size={24} strokeWidth={2} />
+  </span>
+</a>
+          
           <a
             href="/#projects"
             className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-6 py-3 font-medium text-slate-200 transition hover:border-white/30"
