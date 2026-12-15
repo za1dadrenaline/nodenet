@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
+import { organizationSchema } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 
 const fraunces = Fraunces({
   variable: "--font-heading",
@@ -19,7 +21,7 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
-
+<JsonLd data={organizationSchema()} />
 
 
 export const metadata: Metadata = {
@@ -35,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "NodeNet — Websites That Bring Leads",
     description: "Custom-built, conversion-focused websites for small businesses across India.",
-    url: "https://your-vercel-url.vercel.app",
+    url: "https://nodenet.in",
     siteName: "NodeNet",
     images: [{ url: "/og-image.png", width: 1200, height: 630 }],
     locale: "en_IN",

@@ -3,14 +3,12 @@ import Footer from "@/components/footer";
 import Cont from "@/components/cont";
 
 import Link from "next/link";
+import { pages } from "@/lib/pages";
+import { pageMetadata } from "@/lib/seo";
+import { Faq } from "@/components/Faq";
+import { siteFaqs } from "@/lib/faqs";
 
-
-export const metadata = {
-  title: "Pricing — Websites Starting at ₹9,999 | NodeNet",
-  description:
-    "Simple, transparent pricing for custom websites. Starter, Growth, and Scale plans built to fit your business.",
-};
-
+export const metadata = pageMetadata(pages.pricing);
 
 
 export default function Pricing() {
@@ -147,6 +145,7 @@ export default function Pricing() {
 
       <ComparisonTable />
       <Cont />
+      <Faq items={siteFaqs} />
       <Footer />
     </section>
   );

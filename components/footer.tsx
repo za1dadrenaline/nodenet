@@ -1,3 +1,11 @@
+import { siteConfig } from "@/lib/site";
+
+const profile = (host: string) => siteConfig.sameAs.find((u) => u.includes(host));
+const github = profile("github.com");
+const linkedin = profile("linkedin.com");
+const iconClass =
+  "w-9 h-9 flex items-center justify-center border border-border rounded-full hover:border-accent transition-colors";
+
 export default function Footer() {
   return (
     <footer className="border-t border-border px-6 pt-16 pb-8">
@@ -12,7 +20,7 @@ export default function Footer() {
             </p>
             <div className="flex gap-3 mt-5">
               
-                <a href="#"
+                <a href={github}
                 aria-label="GitHub"
                 className="w-9 h-9 flex items-center justify-center border border-border rounded-full hover:border-accent transition-colors"
               >
@@ -26,7 +34,7 @@ export default function Footer() {
                 <span className="text-sm">in</span>
               </a>
               
-                <a href="mailto:youremail@gmail.com"
+                <a href="mailto:khan2710gmail.com"
                 aria-label="Email"
                 className="w-9 h-9 flex items-center justify-center border border-border rounded-full hover:border-accent transition-colors"
               >

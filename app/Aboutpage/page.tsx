@@ -1,8 +1,11 @@
-"use client";
 
 import SkillsMarquee from "@/components/SkillsMarquee";
 import { Zap, Users, Code2, ArrowUpRight } from "lucide-react";
 import Footer from "@/components/footer";
+import { pageMetadata } from "@/lib/seo";
+import { pages } from "@/lib/pages";
+
+export const metadata = pageMetadata(pages.about);
 
 // ── Fill these in with real info before shipping ──
 const FOUNDER_NAME = "ZAID KHAN";
@@ -11,7 +14,7 @@ const FOUNDER_BIO =
 const TURNAROUND_CLAIM = " Most sites are done in 7-9 days.";
 // ────────────────────────────────────────────────
 
-export default function About() {
+export default function AboutPage() {
   return (
     <main className="bg-[#0D1117] text-[#F3F4F0]">
       {/* Intro */}

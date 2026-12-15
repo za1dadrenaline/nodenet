@@ -2,13 +2,11 @@ import { getProjects } from "@/lib/projects";
 import ProjectsExplorer from "@/components/ProjectsExplorer";
 import Cont from "@/components/cont";
 import Footer from "@/components/footer";
+import { pages } from "@/lib/pages";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Our Work: Websites We Designed & Built | NodeNet",
-  description:
-    "See the websites NodeNet has designed and built for local businesses, with what we did in design and backend for each project.",
-  alternates: { canonical: "/projects" },
-};
+export const metadata = pageMetadata(pages.projects);   // services page: pages.services
+
 
 export default async function ProjectsPage() {
   const projects = await getProjects();
