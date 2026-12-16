@@ -99,7 +99,7 @@ export default function Contact() {
        <button
   type="button"
   onClick={() => {
-    navigator.clipboard.writeText("youremail@gmail.com");
+    navigator.clipboard.writeText("khan2710zaid@gmail.com");
     alert("Email copied to clipboard!");
   }}
   className="flex items-center gap-3 border border-border rounded-card px-4 py-3 flex-1 hover:border-accent transition-colors text-left"
