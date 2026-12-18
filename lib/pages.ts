@@ -69,4 +69,6 @@ export const pages = {
     description:
       "Technical SEO, local SEO and Google Business Profile, structured data and FAQ content for small businesses in India.",
   },
+  privacy: { path: "/privacy", title: "Privacy Policy | NodeNet", description: "How NodeNet collects, uses and protects your information." },
+terms: { path: "/terms", title: "Terms of Service | NodeNet", description: "The terms that apply when you work with NodeNet." },
 } as const;

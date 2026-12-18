@@ -3,6 +3,7 @@ import "./globals.css";
 
 import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
 import { organizationSchema } from "@/lib/seo";
+import { siteConfig } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
 
 const fraunces = Fraunces({
@@ -21,13 +22,10 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
-<JsonLd data={organizationSchema()} />
-
-
 export const metadata: Metadata = {
-  title: "NodeNet — Websites That Bring Leads",
-  description:
-    "We build fast, custom websites for small businesses across India. Custom design, WhatsApp lead capture, loads in under 2 seconds. Starting at ₹9,999.",
+  metadataBase: new URL(siteConfig.url),
+  title: siteConfig.title,
+  description: siteConfig.description,
   keywords: [
     "website design India",
     "web development agency",
@@ -35,17 +33,18 @@ export const metadata: Metadata = {
     "landing page design",
   ],
   openGraph: {
-    title: "NodeNet — Websites That Bring Leads",
-    description: "Custom-built, conversion-focused websites for small businesses across India.",
-    url: "https://nodenet.in",
-    siteName: "NodeNet",
-    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+    title: siteConfig.title,
+    description: siteConfig.description,
+    siteName: siteConfig.name,
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "NodeNet — websites that bring leads" }],
     locale: "en_IN",
     type: "website",
+    // no `url` and no `alternates.canonical` here: each page sets its own via pageMetadata()
   },
   twitter: {
     card: "summary_large_image",
-    title: "NodeNet — Websites That Bring Leads",
+    title: siteConfig.title,
+    description: siteConfig.description,
     images: ["/og-image.png"],
   },
 };
@@ -57,10 +56,11 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       className={`${fraunces.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-body bg-background text-text-primary">
+        <JsonLd data={organizationSchema()} />
         {children}
       </body>
     </html>

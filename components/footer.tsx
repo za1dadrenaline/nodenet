@@ -1,10 +1,24 @@
 import { siteConfig } from "@/lib/site";
+import Link from "next/link";
+import { niches } from "@/lib/niches";
+
+const nav = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/Aboutpage" },
+  { label: "Services", href: "/services" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Projects", href: "/projects" },
+  { label: "Contact", href: "/contact" },
+];
+
 
 const profile = (host: string) => siteConfig.sameAs.find((u) => u.includes(host));
 const github = profile("github.com");
 const linkedin = profile("linkedin.com");
 const iconClass =
   "w-9 h-9 flex items-center justify-center border border-border rounded-full hover:border-accent transition-colors";
+
+
 
 export default function Footer() {
   return (
@@ -34,7 +48,7 @@ export default function Footer() {
                 <span className="text-sm">in</span>
               </a>
               
-                <a href="mailto:khan2710gmail.com"
+                <a href="mailto:khan2710zaid@gmail.com"
                 aria-label="Email"
                 className="w-9 h-9 flex items-center justify-center border border-border rounded-full hover:border-accent transition-colors"
               >
@@ -43,34 +57,28 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Navigation */}
-          <div>
-            <h4 className="font-mono text-xs tracking-wide text-text-muted mb-4">
-              NAVIGATION
-            </h4>
-            <ul className="flex flex-col gap-3 text-sm text-text-secondary">
-              <li><a href="#" className="hover:text-white transition-colors">Home</a></li>
-              <li><a href="#about" className="hover:text-white transition-colors">About</a></li>
-              <li><a href="#projects" className="hover:text-white transition-colors">Projects</a></li>
-              <li><a href="#services" className="hover:text-white transition-colors">Services</a></li>
-              <li><a href="#pricing" className="hover:text-white transition-colors">Pricing</a></li>
-              <li><a href="#contact" className="hover:text-white transition-colors">Contact</a></li>
-            </ul>
-          </div>
-
-          {/* Services */}
-          <div>
-            <h4 className="font-mono text-xs tracking-wide text-text-muted mb-4">
-              SERVICES
-            </h4>
-            <ul className="flex flex-col gap-3 text-sm text-text-secondary">
-              <li>Website Design</li>
-              <li>Full-Stack Websites</li>
-              <li>Landing Pages</li>
-              <li>UI/UX Design</li>
-            </ul>
-          </div>
-        </div>
+{/* inside the grid, after the brand column */}
+<div>
+  <p className="font-mono text-xs tracking-wide text-text-muted mb-4">NAVIGATION</p>
+  <ul className="space-y-2 text-sm">
+    {nav.map((l) => (
+      <li key={l.href}>
+        <Link href={l.href} className="text-text-muted hover:text-accent transition-colors">{l.label}</Link>
+      </li>
+    ))}
+  </ul>
+</div>
+<div>
+  <p className="font-mono text-xs tracking-wide text-text-muted mb-4">INDUSTRIES</p>
+  <ul className="space-y-2 text-sm">
+    {niches.map((n) => (
+      <li key={n.slug}>
+        <Link href={`/websites-for/${n.slug}`} className="text-text-muted hover:text-accent transition-colors">{n.label}</Link>
+      </li>
+    ))}
+  </ul>
+</div>
+   </div>       
 
         <div className="border-t border-border pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-text-muted">
           <span>© 2026 NodeNet. All rights reserved.</span>
@@ -84,3 +92,7 @@ export default function Footer() {
     </footer>
   );
 }
+
+
+
+

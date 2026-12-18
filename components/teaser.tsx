@@ -3,8 +3,8 @@ import Link from "next/link";
 
 const tiers = [
   { name: "Starter", price: "₹9,999" },
-  { name: "Growth", price: "₹19,999" },
-  { name: "Pro", price: "₹29,999" },
+  { name: "Growth", price: "₹14,999" },
+  { name: "Pro", price: "₹25,999" },
 ];
 
 export default function PricingTeaser() {
