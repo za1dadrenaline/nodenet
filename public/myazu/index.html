@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c0c0e">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="A contemporary Japanese dining concept by NodeNet Studio. Explore the dining room, culinary craft and reservation demo.">
+  <title>MYAZŪ — Japanese dining concept by NodeNet Studio</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/restaurant.jpg" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body id="top">
+<header>
+  <a class="brand" href="#top">MIYABI (雅)</a>
+  <nav aria-label="Main">
+    <a href="#menu">Menu</a>
+    <button data-gallery="0">Gallery</button>
+    <a href="#book">Book</a>
+  </nav>
+  <img class="rule" src="assets/rule.svg" alt="">
+</header>
+<main>
+  <section class="hero" aria-labelledby="headline">
+    <img class="interior" src="assets/restaurant.jpg" alt="Guests at a warmly lit stone counter beneath dark timber panelling" fetchpriority="high">
+    <div class="crest"><img src="assets/mark.svg" alt="">MIYABI (雅)</div>
+    <div class="intro">
+      <h1 id="headline">A world where<br>culinary elegance<br>unfolds.</h1>
+      <p>Contemporary Japanese cuisine,<br>crafted with precision.</p>
+    </div>
+    <div class="actions">
+      <a href="#art">Explore Myazu →</a>
+      <a href="#book">Reserve a table→</a>
+    </div>
+  </section>
+
+  <button class="plate" data-gallery="1" aria-label="View the dish in the gallery">
+    <span class="plate-green">
+      <span class="table-photo"><img src="assets/dish.jpg" alt="A seasonal dish presented on a dark ceramic plate"></span>
+      <span class="plate-copy">Precision. Craft.<br>Japanese inspiration.</span>
+    </span>
+    <span class="plate-brown" aria-hidden="true"></span>
+  </button>
+  <section id="art">
+    <h2>The art of MYAZŪ</h2>
+    <div class="story">
+      <p><strong>At MYAZŪ, every detail is considered.</strong><br>
+        Contemporary Japanese cuisine meets<br class="mobile">
+        refined technique, seasonal ingredients,<br class="mobile">
+        and thoughtful presentation creating<br class="mobile">
+        an experience where every dish tells its own story.</p>
+      <button id="read-story">Story →</button>
+    </div>
+  </section>
+
+  <section id="menu">
+    <h2>Menu</h2>
+    <p class="sub">Contemporary cuisine driven by passion.</p>
+    <div class="craft">
+      <div class="pagoda illustration" aria-hidden="true">
+        <img class="still" src="assets/pagoda.svg" alt="" width="135" height="253">
+        <img src="assets/foundation.svg" alt="" class="base-stone">
+        <img src="assets/pillars-1.svg" alt="" class="pillars" style="--at:170ms;--ground:89.146%">
+        <img src="assets/eaves-1.svg" alt="" class="eaves" style="--at:325ms">
+        <img src="assets/pillars-2.svg" alt="" class="pillars" style="--at:490ms;--ground:71.184%">
+        <img src="assets/eaves-2.svg" alt="" class="eaves" style="--at:645ms">
+        <img src="assets/pillars-3.svg" alt="" class="pillars" style="--at:810ms;--ground:55.883%">
+        <img src="assets/eaves-3.svg" alt="" class="eaves" style="--at:965ms">
+        <img src="assets/pillars-4.svg" alt="" class="pillars" style="--at:1130ms;--ground:42.910%">
+        <img src="assets/eaves-4.svg" alt="" class="eaves" style="--at:1285ms">
+        <img src="assets/pillars-5.svg" alt="" class="pillars" style="--at:1450ms;--ground:31.600%">
+        <img src="assets/eaves-5.svg" alt="" class="eaves" style="--at:1605ms">
+        <img src="assets/finial.svg" alt="" class="spire">
+      </div>
+      <div>
+        <p>A carefully composed menu inspired by Japanese culinary tradition and elevated through contemporary technique. Seasonal ingredients, refined flavours, and thoughtful presentation come together in every dish.</p>
+        <button class="chef" data-gallery="2" aria-label="View the chef in the gallery"><img src="assets/chef.jpg" alt="A chef finishing a plate in the kitchen"></button>
+      </div>
+    </div>
+    <p class="quote">Rooted in Japanese tradition, our menu brings together seasonal ingredients, precise technique, and contemporary expression crafted to make every dish an experience.</p>
+  </section>
+
+  <section id="world">
+    <img class="rule" src="assets/rule.svg" alt="">
+    <h2>The world of MYAZŪ</h2>
+    <p class="sub">Where cuisine becomes an experience.</p>
+    <p class="world-copy">A world that combines modern architecture, exclusive contemporary Japanese cuisine and luxurious atmosphere.<br>Welcome to <strong>MYAZŪ</strong>.</p>
+    <button data-gallery="0">Discover MYAZŪ →<img src="assets/accent.svg" alt=""></button>
+  </section>
+
+  <section id="book">
+    <h2>Book your <span>experience</span></h2>
+    <div class="booking">
+      <figure><div class="parasol illustration" aria-hidden="true">
+        <img class="still" src="assets/wagasa.svg" alt="" width="138" height="133">
+        <img src="assets/handle.svg" alt="" class="shaft">
+        <img src="assets/silk.svg" alt="" class="silk">
+        <img src="assets/cap.svg" alt="" class="hub">
+      </div><figcaption>Omotenashi <span lang="ja">(おもてなし)</span></figcaption></figure>
+      <form id="reservation" autocomplete="off" aria-label="Reservation demo" aria-describedby="demo-note">
+        <label><select required aria-label="Location" id="location">
+          <option value="">Location</option><option>Riyadh</option><option>Jeddah</option><option>AlUla</option>
+        </select></label>
+        <label><select required aria-label="Number of guests" id="guests">
+          <option value="">Number of guests</option><option>1 guest</option><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5 guests</option><option>6 guests</option><option>7 guests</option><option>8 guests</option><option>9+ guests</option>
+        </select></label>
+        <input id="contact" type="text" placeholder="Phone / Email" aria-label="Phone or email" required maxlength="120" autocapitalize="none" spellcheck="false">
+        <button type="submit">Reserve your table</button>
+      </form>
+    </div>
+    <p class="hospitality">Thoughtful hospitality, considered in every detail.</p>
+    <p id="demo-note">Portfolio demo · No details are sent or saved.</p>
+  </section>
+</main>
+<footer>
+  <a href="#top" aria-label="MYAZŪ, back to top">MYAZŪ</a>
+  <p>Contemporary Japanese cuisine</p>
+  <p>Riyadh &nbsp; • &nbsp; Jeddah &nbsp; • &nbsp; AlUla</p>
+  <div>Instagram · Press · Careers · <a href="#book">Reservations</a></div>
+  <small>© 2026 MYAZŪ. All rights reserved.</small>
+</footer>
+
+<dialog id="gallery" aria-label="Photo gallery">
+  <button class="close" aria-label="Close gallery">×</button>
+  <div class="slide"><img alt="" id="photo"></div>
+  <div class="controls">
+    <button id="prev" aria-label="Previous photograph">←</button>
+    <p id="caption" aria-live="polite"></p>
+    <button id="next" aria-label="Next photograph">→</button>
+  </div>
+</dialog>
+<dialog class="panel" id="story" aria-labelledby="story-title">
+  <button class="close" aria-label="Close story">×</button>
+  <h2 id="story-title">The art of MYAZŪ</h2>
+  <p>The first thing you notice is the light. It catches the grain of the wood, then the stone counter and the rim of a plate.</p>
+  <p>In the kitchen, the same care goes into a single cut and the placement of the last leaf. At the table, it means giving guests the space to enjoy each course at their own pace.</p>
+  <button data-gallery="2">Inside the kitchen →</button>
+</dialog>
+<dialog class="panel" id="review" aria-labelledby="review-title">
+  <button class="close" aria-label="Close reservation preview">×</button>
+  <h2 id="review-title">Reservation preview</h2>
+  <p id="summary"></p>
+  <p>This is a NodeNet portfolio demo. No booking was made and your contact details stayed on this device.</p>
+  <button class="edit">Edit details</button><button id="done">Done</button>
+</dialog>
+</body>
+</html>
